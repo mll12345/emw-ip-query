@@ -43,12 +43,12 @@ button:hover{border-color:var(--acc);color:var(--acc)}
 <body>
 <div class="wrap">
   <h1><span class="em">EMW</span> 学生 IP 查询表 <span style="font-size:14px;color:var(--sub)">· 2026</span></h1>
-  <div class="sub">每人仅保留 2026 年最新一条记录 · 输入姓名查询（不区分大小写），如 Ryan</div>
+  <div class="sub">每人仅保留 2026 年最新一条记录 · 输入姓名查询（不区分大小写）</div>
   <div class="controls">
-    <input id="q" type="text" placeholder="输入姓名，如 Ryan / ryan / RYAN…" autocomplete="off">
+    <input id="q" type="text" placeholder="输入姓名查询…" autocomplete="off">
   </div>
   <div class="stats"><span>数据共 <b id="total">0</b> 人</span><span>匹配 <b id="shown">0</b> 条</span><span id="hint"></span></div>
-  <div class="empty" id="empty"><div class="big">请输入姓名进行查询</div><div>例如输入 <b style="color:var(--acc)">Ryan</b>，会列出所有叫 Ryan 的学生（不区分大小写）</div></div>
+  <div class="empty" id="empty"><div class="big">请输入姓名进行查询</div></div>
   <div class="card" id="card">
     <table>
       <thead><tr>
@@ -79,14 +79,14 @@ function render(){
   shown.textContent=list.length;
   if(!kw){
     card.classList.remove('on');bar.style.display='none';empty.style.display='block';
-    empty.innerHTML='<div class="big">请输入姓名进行查询</div><div>例如输入 <b style="color:var(--acc)">Ryan</b>，会列出所有叫 Ryan 的学生（不区分大小写）</div>';
+    empty.innerHTML='<div class="big">请输入姓名进行查询</div>';
     hint.textContent='';
   }else{
     empty.style.display='none';
     if(!list.length){
       card.classList.remove('on');bar.style.display='none';
       empty.style.display='block';
-      empty.innerHTML='<div class="big">没有找到叫 “'+esc(q.value.trim())+'” 的人</div><div>可试试名字的一部分，如 Ryan /eva/li</div>';
+      empty.innerHTML='<div class="big">没有找到叫 “'+esc(q.value.trim())+'” 的人</div>';
       hint.textContent='';
     }else{
       card.classList.add('on');bar.style.display='flex';
